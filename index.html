@@ -4,245 +4,615 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Jaya Badarwada</title>
+    <title>Jaya Badarawada | Developer Portfolio</title>
+
+    <meta
+      name="description"
+      content="Frontend, Mobile App and Fullstack Developer based in Gothenburg, Sweden. Experienced in React, React Native, TypeScript and fullstack development."
+    />
+
     <link rel="stylesheet" href="style.css" />
+
     <script
       src="https://kit.fontawesome.com/fba757ea5d.js"
       crossorigin="anonymous"
     ></script>
   </head>
+
   <body>
+    <!-- ------------------------Header------------------------------------- -->
+
     <div id="header">
       <div class="container">
         <nav>
-          <img src="images/Jaya.png" class="logo" />
+          <img src="images/Jaya.png" class="logo" alt="Jaya Logo" />
+
           <ul id="sidemenu">
             <li><a href="#header">Home</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#portfolio">Work</a></li>
             <li><a href="#contact">Contact</a></li>
-            <i class="fa-solid fa-xmark" onclick="closethemenu()"></i>
+
+            <i
+              class="fa-solid fa-xmark"
+              onclick="closethemenu()"
+            ></i>
           </ul>
+
           <i class="fa-solid fa-bars" onclick="openmenu()"></i>
         </nav>
+
         <div class="header-text">
-          <p>Application Developer / Frontend Developer</p>
-          <h1>Hi, I'm <span>Jaya </span>From Gothenburg</h1>
+          <p>Frontend | Mobile App | Fullstack Developer</p>
+
+          <h1>
+            Hi, I'm <span>Jaya</span><br />
+            Based in Gothenburg
+          </h1>
         </div>
       </div>
     </div>
+
     <!-- ------------------------About Section------------------------------------- -->
+
     <div id="about">
       <div class="container">
         <div class="row">
           <div class="about-col-1">
-            <img src="images/user.jpg" />
+            <img src="images/user.jpg" alt="Jaya Badarawada" />
           </div>
+
           <div class="about-col-2">
             <h1 class="subtitle">About Me</h1>
+
             <br />
+
             <p>
-              I studied Application Development course in IT-Högskolan and my
-              portfolio is a representation of what I have learned and
-              accomplished as a student.Currently looking for an opportunity
-              that challenges me and helps me to grow as a developer in a
-              real-time environment.
+              I am a frontend and mobile application developer based in
+              Gothenburg, Sweden, with professional experience in React,
+              React Native, TypeScript and fullstack development.
             </p>
+
+            <br />
+
+            <p>
+              Currently, I work as a Fullstack Developer at Lynoit AB,
+              contributing to the frontend and backend development of
+              Studio Board and Community Board.
+            </p>
+
+            <br />
+
+            <p>
+              I have hands-on experience in cross-platform mobile application
+              development, GPS integration, route recording, offline
+              functionality, SQLite and REST APIs. I also have practical
+              experience in native Android development using Java through
+              academic projects and theoretical knowledge of Kotlin.
+            </p>
+
+            <br />
+
+            <p>
+              I am passionate about building functional, user-friendly
+              applications, solving technical challenges and continuously
+              expanding my knowledge in software development.
+            </p>
+
+            <!-- ------------------------Tabs------------------------------------- -->
+
             <div class="tab-titles">
-              <p class="tab-links active-link" onclick="opentab('skills')">
+              <p
+                class="tab-links active-link"
+                onclick="opentab(event, 'skills')"
+              >
                 Skills
               </p>
-              <p class="tab-links" onclick="opentab('experience')">
+
+              <p
+                class="tab-links"
+                onclick="opentab(event, 'experience')"
+              >
                 Experience
               </p>
-              <p class="tab-links" onclick="opentab('education')">Education</p>
-              <p class="tab-links" onclick="opentab('languages')">Languages</p>
+
+              <p
+                class="tab-links"
+                onclick="opentab(event, 'education')"
+              >
+                Education
+              </p>
+
+              <p
+                class="tab-links"
+                onclick="opentab(event, 'languages')"
+              >
+                Languages
+              </p>
             </div>
+
+            <!-- ------------------------Technical Skills------------------------------------- -->
+
             <div class="tab-contents active-tab" id="skills">
               <ul>
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-                <li>React</li>
-                <li>React Native</li>
-                <li>TypeScript</li>
-                <li>Java</li>
-                <li>Android & Swift</li>
-                <li>C#</li>
-                <li>SQLite</li>
-                <li>Vue.js</li>
-                <li>Firebase</li>
-                <li>GIT</li>
-                <li>Figma</li>
-              </ul>
-            </div>
-            <div class="tab-contents" id="experience">
-              <ul>
-                <li>Role: Frontend Developer Intern</li>
-                <li>Company: Technogarden</li>
-                <li>Experience: 5 months (Feb 2024 - June 2024)</li>
                 <li>
-                  Responsibilities: Development and implementation of the entire
-                  frontend for an interactive chat function within the internal
-                  application DGGG.
+                  <span>Mobile &amp; App Development</span><br />
+                  React Native, Expo, Android, Java (Academic Projects),
+                  Kotlin (Theoretical Knowledge), Swift, Android Studio,
+                  GPS Integration and Offline Functionality.
+                </li>
+
+                <li>
+                  <span>Programming &amp; Frontend Development</span><br />
+                  TypeScript, JavaScript, React.js, HTML, CSS and
+                  Responsive Web Design.
+                </li>
+
+                <li>
+                  <span>Backend &amp; System Integration</span><br />
+                  Node.js, Express.js, REST APIs, API Integration,
+                  Authentication, CRUD Operations and JSON.
+                </li>
+
+                <li>
+                  <span>Databases &amp; Cloud</span><br />
+                  SQL, SQLite, PostgreSQL, Firebase, Firestore
+                  and Azure Cloud.
+                </li>
+
+                <li>
+                  <span>Development Tools</span><br />
+                  Git, GitHub, Postman, VS Code, Xcode and Figma.
                 </li>
               </ul>
-              <br />
-              <br />
+            </div>
+
+            <!-- ------------------------Work Experience------------------------------------- -->
+
+            <div class="tab-contents" id="experience">
               <ul>
-                <li>Role: Technical recruiter</li>
-                <li>Experience: 2.5 Years</li>
-                <li>Company: CPG & Wings International</li>
                 <li>
-                  Responsibilities: Managed the entire recruitment process for
-                  IT and non-IT positions, including job posting, sourcing,
+                  <span>October 2026 – Present</span><br />
+                  <strong>Fullstack Developer | Lynoit AB</strong>
+                </li>
+
+                <li>
+                  Working on frontend and backend development for
+                  Studio Board and Community Board.
+                </li>
+
+                <li>
+                  Developing a modular solution that enables administrators
+                  to manage and customize boards for different companies,
+                  with company-specific access to Studio Board or
+                  Community Board.
+                </li>
+              </ul>
+
+              <br />
+
+              <ul>
+                <li>
+                  <span>February 2026 – September 2026</span><br />
+                  <strong>Web &amp; App Developer Intern | Lynoit AB</strong>
+                </li>
+
+                <li>
+                  Developed a cross-platform mobile application for road
+                  annotation and field testing.
+                </li>
+
+                <li>
+                  Implemented GPS integration, route recording, session
+                  tracking and geotagged annotations.
+                </li>
+
+                <li>
+                  Implemented offline functionality and local data
+                  storage using SQLite.
+                </li>
+
+                <li>
+                  <strong>Technologies:</strong> React Native, TypeScript,
+                  SQLite, GPS Services, Git and Azure Cloud.
+                </li>
+              </ul>
+
+              <br />
+
+              <ul>
+                <li>
+                  <span>February 2024 – June 2024</span><br />
+                  <strong>Frontend Developer Intern | Technogarden AB</strong>
+                </li>
+
+                <li>
+                  Developed the frontend for an interactive chat
+                  feature within the internal DGGG application.
+                </li>
+
+                <li>
+                  <strong>Technologies:</strong> React, TypeScript,
+                  Firebase and Git.
+                </li>
+              </ul>
+
+              <br />
+
+              <ul>
+                <li>
+                  <span>2.5 Years</span><br />
+                  <strong>
+                    Technical Recruiter | CPG &amp; Wings International
+                  </strong>
+                </li>
+
+                <li>
+                  Managed end-to-end recruitment processes for IT and
+                  non-IT positions, including job posting, sourcing,
                   interviewing and candidate onboarding.
                 </li>
               </ul>
             </div>
-            <div class="tab-contents" id="languages">
-              <ul>
-                <li>English-Fluent</li>
-                <li>Swedish-Moderate Fluent</li>
-                <li>Hindi-Fluent</li>
-              </ul>
-            </div>
+
+            <!-- ------------------------Education------------------------------------- -->
+
             <div class="tab-contents" id="education">
               <ul>
                 <li>
-                  <span>2020-2022</span><br />Application Development<br />IT-Högskola,Gothenburg.
+                  <span>2020 – 2022</span><br />
+                  Application Development<br />
+                  IT-Högskolan, Gothenburg, Sweden.
                 </li>
+
                 <li>
-                  <span>2008-2012</span><br />Electronics & Communication
-                  Engineering(B.Tech)<br />JNTU, India.
+                  <span>2008 – 2012</span><br />
+                  Bachelor of Technology (B.Tech)<br />
+                  Electronics &amp; Communication Engineering<br />
+                  JNTUK, India.
                 </li>
+              </ul>
+            </div>
+
+            <!-- ------------------------Languages------------------------------------- -->
+
+            <div class="tab-contents" id="languages">
+              <ul>
+                <li>English – Native Proficiency</li>
+                <li>Swedish – Professional Proficiency</li>
+                <li>Hindi – Native Proficiency</li>
               </ul>
             </div>
           </div>
         </div>
       </div>
     </div>
+
     <!-- ------------------------Services Section------------------------------------- -->
+
     <div id="services">
       <div class="container">
-        <h1 class="sub-title">My Skills</h1>
+        <h1 class="sub-title">My Expertise</h1>
+
         <div class="sevrices-list">
           <div>
+            <i class="fa-solid fa-code"></i>
+
             <h2>Frontend Development</h2>
+
             <p>
-              As a Junior Developer, skilled in using HTML, CSS, and JavaScript
-              to build interactive front-end interfaces, enhancing user
-              experience and engagement on websites.
+              Developing responsive, interactive and user-friendly web
+              applications using React, TypeScript, JavaScript, HTML
+              and CSS. Focused on building functional interfaces that
+              enhance user experience and usability.
             </p>
           </div>
+
           <div>
-            <h2>App Development</h2>
+            <i class="fa-solid fa-mobile-screen-button"></i>
+
+            <h2>Mobile App Development</h2>
+
             <p>
-              Experienced in developing mobile applications for both Android and
-              iOS using Java, Swift, and cross-platform technologies like React
-              Native and TypeScript, enabling efficient development with a
-              single codebase for multiple platforms.
+              Developing cross-platform mobile applications using React
+              Native, Expo and TypeScript. Experienced in GPS integration,
+              route recording, offline functionality and SQLite.
+              Familiar with native Android development using Java and
+              theoretical concepts of Kotlin, as well as Swift for iOS.
             </p>
           </div>
+
           <div>
+            <i class="fa-solid fa-server"></i>
+
+            <h2>Backend &amp; Fullstack Development</h2>
+
+            <p>
+              Working with frontend and backend solutions, with knowledge
+              of Node.js, Express.js, REST APIs, database integration,
+              authentication and CRUD operations. Focused on developing
+              functional and modular applications.
+            </p>
+          </div>
+
+          <div>
+            <i class="fa-solid fa-database"></i>
+
+            <h2>Databases &amp; Cloud</h2>
+
+            <p>
+              Experienced in local data storage using SQLite and familiar
+              with SQL, PostgreSQL, Firebase, Firestore and Azure Cloud.
+              Knowledge of database integration and offline data management
+              for web and mobile applications.
+            </p>
+          </div>
+
+          <div>
+            <i class="fa-solid fa-pen-ruler"></i>
+
             <h2>UI/UX Design</h2>
+
             <p>
-              Familiar with UI/UX design principles to create user interfaces
-              that are both functional and visually appealing.
+              Familiar with UI/UX design principles and Figma for creating
+              intuitive, responsive and visually appealing user interfaces
+              that balance functionality and user experience.
             </p>
           </div>
         </div>
       </div>
     </div>
-    <!-- --------------------Portfolio---------------------- -->
+
+    <!-- ------------------------Portfolio Section------------------------------------- -->
+
     <div id="portfolio">
       <div class="container">
         <h1 class="sub-title">My Work</h1>
+
         <div class="work-list">
+
+          <!-- Studio Board & Community Board -->
+
           <div class="work">
-            <img src="images/work-1.JPG" />
+            <img
+              src="images/studio-board.png"
+              alt="Studio Board and Community Board"
+            />
+
             <div class="layer">
-              <h3>Tourist-Javvist App</h3>
+              <h3>Studio Board &amp; Community Board</h3>
+
               <p>
-                An app that focuses on users who want to get ideas about what's
-                happening in the city a little more spontaneously than
-                traditional apps.
+                A modular solution that enables administrators to manage
+                and customize boards for different companies, with
+                company-specific access to Studio Board or Community Board.
+                Currently contributing to both frontend and backend
+                development at Lynoit AB.
               </p>
             </div>
           </div>
+
+          <!-- Road Annotation App -->
+
           <div class="work">
-            <img src="images/Work5.png" />
+            <img
+              src="images/road-annotation.png"
+              alt="Road Annotation and Field Testing App"
+            />
+
+            <div class="layer">
+              <h3>Road Annotation &amp; Field Testing App</h3>
+
+              <p>
+                A cross-platform mobile application developed during my
+                internship at Lynoit AB. Features include GPS integration,
+                route recording, session tracking, geotagged annotations,
+                offline functionality and local data storage using SQLite.
+              </p>
+
+              <br />
+
+              <p>
+                Technologies: React Native, TypeScript, SQLite,
+                GPS Services, Git and Azure Cloud.
+              </p>
+            </div>
+          </div>
+
+          <!-- DGGG App -->
+
+          <div class="work">
+            <img src="images/Work5.png" alt="DGGG App" />
+
             <div class="layer">
               <h3>DGGG App</h3>
+
               <p>
-                An app that enables employees to participate in positive and
-                helpful activities during their free time. In return, they are
-                rewarded by the company with time bank hours. The app also
-                features a built-in chat function and a common wall where
-                employees can communicate, share posts, and express their
-                thoughts.
+                An internal application that enables employees to
+                participate in positive and helpful activities during
+                their free time and receive time bank hours as rewards.
+                The application includes a chat feature and a common wall
+                for employee communication.
+              </p>
+
+              <br />
+
+              <p>
+                Developed the frontend for the interactive chat feature
+                during my internship at Technogarden AB.
+              </p>
+
+              <br />
+
+              <p>
+                Technologies: React, TypeScript, Firebase and Git.
               </p>
             </div>
           </div>
+
+          <!-- Tourist App -->
+
           <div class="work">
-            <img src="images/work-2.JPG" />
+            <img src="images/work-1.JPG" alt="Tourist Javvist App" />
+
             <div class="layer">
-              <h3>Portfolio</h3>
+              <h3>Tourist-Javvist App</h3>
+
               <p>
-                A website for the photographer to display his work, and
-                customers can contact him through a form.
+                A mobile application designed for users who want to
+                discover local activities, events and experiences
+                spontaneously, offering an alternative to traditional
+                tourism applications.
               </p>
             </div>
           </div>
+
+          <!-- Photographer Portfolio -->
+
           <div class="work">
-            <img src="images/work-4.jpg" />
+            <img src="images/work-2.JPG" alt="Photographer Portfolio" />
+
+            <div class="layer">
+              <h3>Photographer Portfolio</h3>
+
+              <p>
+                A portfolio website designed for a photographer to
+                showcase photography projects and allow potential
+                customers to get in touch through a contact form.
+              </p>
+            </div>
+          </div>
+
+          <!-- GreenCal App -->
+
+          <div class="work">
+            <img src="images/work-4.jpg" alt="GreenCal App" />
+
             <div class="layer">
               <h3>GreenCal App</h3>
+
               <p>
-                An frontend app helps users manage their plants based on weather
-                conditions. With features like a calendar and to-do list, it
-                makes plant care easier by keeping track of essential tasks and
-                optimal timing.
+                A frontend application that helps users manage their
+                plants based on weather conditions. Features include
+                a calendar and a to-do list to simplify plant care
+                and keep track of essential tasks.
               </p>
             </div>
           </div>
+
+          <!-- Client Portfolio -->
+
           <div class="work">
-            <img src="images/work-3.JPG" />
+            <img src="images/work-3.JPG" alt="Client Portfolio" />
+
             <div class="layer">
-              <h3>Portfolio</h3>
-              <p>Portfolio for a client</p>
+              <h3>Client Portfolio</h3>
+
+              <p>
+                A portfolio website developed for a client to showcase
+                their professional profile, skills and work.
+              </p>
             </div>
           </div>
+
         </div>
       </div>
     </div>
-    <!-- --------------Contact--------------------------- -->
+
+    <!-- ------------------------Contact Section------------------------------------- -->
+
     <div id="contact">
       <div class="container">
         <div class="row">
           <div class="contact-left">
             <h1 class="sub-title">Contact Details</h1>
-            <p><i class="fa-solid fa-envelope"></i>jaya.badarawada@gmail.com</p>
-            <p><i class="fa-solid fa-square-phone"></i>+46769585546</p>
+
+            <p>
+              <i class="fa-solid fa-envelope"></i>
+              jaya.badarawada@gmail.com
+            </p>
+
+            <p>
+              <i class="fa-solid fa-square-phone"></i>
+              +46 769 585 546
+            </p>
+
+            <p>
+              <i class="fa-solid fa-location-dot"></i>
+              Gothenburg, Sweden
+            </p>
+
             <div class="socialicons">
-              <a href="https://www.linkedin.com/in/jayabadarawada/"
-                ><i class="fa-brands fa-linkedin"></i
-              ></a>
-              <a href="https://github.com/JayaBadarawada"
-                ><i class="fa-brands fa-github"></i
-              ></a>
+              <a
+                href="https://www.linkedin.com/in/jayabadarawada/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
+                <i class="fa-brands fa-linkedin"></i>
+              </a>
+
+              <a
+                href="https://github.com/JayaBadarawada"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+              >
+                <i class="fa-brands fa-github"></i>
+              </a>
             </div>
-            <a href="images/JayaB.CV.pdf" download="" class="btn btn2"
-              >Download CV</a
+
+            <a
+              href="images/JayaBadarawada_CV.pdf"
+              download
+              class="btn btn2"
             >
+              Download CV
+            </a>
+
+            <p>Professional references available upon request.</p>
           </div>
-          <!-- <div class="contact-right">
-            <form>
-              <input type="text" name="Name" placeholder="Your Name" required>
-              <input type="email" name="email" placeholder="Your email" required >
-              <textarea name="message" rows="6" placeholder="your message"></textarea>
-              <button type="submit" class="btn btn2">Submit</button>
-            </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ------------------------Tab Navigation Script------------------------------------- -->
+
+    <script>
+      var tablinks = document.getElementsByClassName('tab-links');
+      var tabcontents = document.getElementsByClassName('tab-contents');
+
+      function opentab(event, tabname) {
+        for (var tablink of tablinks) {
+          tablink.classList.remove('active-link');
+        }
+
+        for (var tabcontent of tabcontents) {
+          tabcontent.classList.remove('active-tab');
+        }
+
+        event.currentTarget.classList.add('active-link');
+
+        document.getElementById(tabname).classList.add('active-tab');
+      }
+    </script>
+
+    <!-- ------------------------Mobile Menu Script------------------------------------- -->
+
+    <script>
+      var sidemenu = document.getElementById('sidemenu');
+
+      function openmenu() {
+        sidemenu.style.right = '0';
+      }
+
+      function closethemenu() {
+        sidemenu.style.right = '-200px';
+      }
+    </script>
+
+  </body>
+</html>
           </div> -->
         </div>
       </div>
