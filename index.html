@@ -1,13 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <meta
     name="description"
@@ -25,7 +20,6 @@
       --surface: #111b2b;
       --card: #162132;
       --primary: #5eead4;
-      --primary-dark: #2dd4bf;
       --text: #f1f5f9;
       --muted: #a7b4c6;
       --border: #29374a;
@@ -47,7 +41,7 @@
       color: var(--text);
       font-family: Inter, -apple-system, BlinkMacSystemFont,
         "Segoe UI", Arial, sans-serif;
-      line-height: 1.7;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -78,7 +72,7 @@
     }
 
     section {
-      padding: 85px 0;
+      padding: 80px 0;
     }
 
     .section-label {
@@ -87,21 +81,22 @@
       font-weight: 700;
       letter-spacing: 2.5px;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .section-title {
       font-size: clamp(30px, 4vw, 40px);
       letter-spacing: -1.2px;
       line-height: 1.2;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .section-description {
       color: var(--muted);
-      max-width: 650px;
-      margin-bottom: 35px;
+      max-width: 900px;
+      margin-bottom: 28px;
       font-size: 15px;
+      line-height: 1.6;
     }
 
     .highlight {
@@ -182,7 +177,7 @@
       border-radius: 7px;
       font-size: 14px;
       font-weight: 600;
-      transition: 0.25s ease;
+      transition: background 0.25s, border-color 0.25s, color 0.25s;
     }
 
     .btn-primary {
@@ -192,7 +187,6 @@
 
     .btn-primary:hover {
       background: #99f6e4;
-      transform: translateY(-2px);
     }
 
     .btn-outline {
@@ -318,7 +312,7 @@
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 25px;
+      gap: 22px;
     }
 
     .tech-strip span {
@@ -522,12 +516,11 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      transition: 0.25s ease;
+      transition: border-color 0.25s ease;
     }
 
     .skill-card:hover {
       border-color: #42625f;
-      transform: translateY(-3px);
     }
 
     .skill-card .icon-box {
@@ -550,6 +543,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 22px;
+      align-items: stretch;
     }
 
     .project-card {
@@ -558,13 +552,15 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 13px;
-      padding: 28px;
-      transition: 0.25s ease;
+      padding: 26px;
+      min-width: 0;
+      transition: border-color 0.25s ease;
     }
 
+    /* No movement on hover, so cards remain aligned */
+
     .project-card:hover {
-      border-color: #42625f;
-      transform: translateY(-3px);
+      border-color: var(--primary);
     }
 
     .project-top {
@@ -572,7 +568,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 15px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .project-badge {
@@ -602,13 +598,14 @@
     .project-card h3 {
       font-size: 21px;
       line-height: 1.4;
-      margin-bottom: 13px;
+      margin-bottom: 12px;
     }
 
     .project-card .project-description {
       color: var(--muted);
       font-size: 14px;
-      margin-bottom: 18px;
+      line-height: 1.65;
+      margin-bottom: 16px;
     }
 
     .project-card h4 {
@@ -621,7 +618,7 @@
       padding-left: 18px;
       color: var(--muted);
       font-size: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .project-card li {
@@ -634,18 +631,18 @@
     }
 
     .professional-projects {
-      margin-bottom: 50px;
+      margin-bottom: 40px;
     }
 
     .project-section-heading {
       font-size: 23px;
-      margin-bottom: 22px;
+      margin-bottom: 16px;
       letter-spacing: -0.5px;
     }
 
     .additional-projects {
       border-top: 1px solid var(--border);
-      padding-top: 35px;
+      padding-top: 30px;
     }
 
     .additional-projects .project-card {
@@ -829,7 +826,7 @@
     @media (max-width: 768px) {
 
       section {
-        padding: 60px 0;
+        padding: 55px 0;
       }
 
       .menu-button {
@@ -1070,7 +1067,6 @@
       </button>
 
       <ul class="nav-links" id="navLinks">
-
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
@@ -1078,7 +1074,6 @@
         <li><a href="#projects">Projects</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
-
       </ul>
 
     </nav>
@@ -1165,8 +1160,9 @@
         <span>TypeScript</span>
         <span>Android</span>
         <span>Node.js</span>
-        <span>SQLite</span>
+        <span>PostgreSQL</span>
         <span>REST APIs</span>
+        <span>Azure Cloud</span>
 
       </div>
     </div>
@@ -1199,13 +1195,18 @@
             </p>
 
             <p>
-              My mobile development experience includes
-              cross-platform applications, GPS integration,
-              route recording, offline functionality,
-              SQLite and REST APIs. I also have practical
-              experience in native Android development
-              using Java through academic projects and
-              theoretical knowledge of Kotlin.
+              My technical background includes frontend
+              development, backend services, REST API
+              integration, relational databases and cloud
+              technologies. I also have hands-on experience
+              with GPS integration, route recording,
+              offline functionality and SQLite.
+            </p>
+
+            <p>
+              I have practical experience in native Android
+              development using Java through academic projects
+              and theoretical knowledge of Kotlin.
             </p>
 
             <p>
@@ -1270,8 +1271,8 @@
         </h2>
 
         <p class="section-description">
-          Professional experience in software development,
-          mobile applications and technical recruitment.
+          My professional background in software development
+          and technical recruitment.
         </p>
 
         <div class="timeline">
@@ -1318,10 +1319,14 @@
             </ul>
 
             <div class="tags">
-              <span class="tag">Frontend</span>
-              <span class="tag">Backend</span>
-              <span class="tag">Fullstack Development</span>
-              <span class="tag">Modular Applications</span>
+              <span class="tag">React</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Express.js</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">REST APIs</span>
+              <span class="tag">Azure Cloud</span>
+              <span class="tag">Git</span>
             </div>
 
           </article>
@@ -1333,7 +1338,7 @@
             <div class="experience-header">
 
               <div>
-                <h3>Web &amp; App Developer </h3>
+                <h3>Web &amp; App Developer Intern</h3>
                 <p class="company">Lynoit AB</p>
               </div>
 
@@ -1371,6 +1376,7 @@
               <span class="tag">TypeScript</span>
               <span class="tag">SQLite</span>
               <span class="tag">GPS</span>
+              <span class="tag">Offline Support</span>
               <span class="tag">Azure Cloud</span>
               <span class="tag">Git</span>
             </div>
@@ -1456,9 +1462,8 @@
         <h2 class="section-title">Technical Skills</h2>
 
         <p class="section-description">
-          Technologies and tools developed through
-          professional experience, education and
-          hands-on application projects.
+          Technologies and tools from professional experience
+          and hands-on development projects.
         </p>
 
         <div class="skills-grid">
@@ -1533,8 +1538,8 @@
             <h3>Backend &amp; APIs</h3>
 
             <p>
-              Backend functionality, system integration
-              and application services.
+              Backend services, system integration
+              and application functionality.
             </p>
 
             <div class="tags">
@@ -1543,7 +1548,7 @@
               <span class="tag">REST APIs</span>
               <span class="tag">API Integration</span>
               <span class="tag">Authentication</span>
-              <span class="tag">CRUD</span>
+              <span class="tag">CRUD Operations</span>
               <span class="tag">JSON</span>
             </div>
 
@@ -1562,14 +1567,14 @@
             <h3>Databases &amp; Cloud</h3>
 
             <p>
-              Local data persistence, database integration
+              Database integration, local data storage
               and cloud technologies.
             </p>
 
             <div class="tags">
+              <span class="tag">PostgreSQL</span>
               <span class="tag">SQL</span>
               <span class="tag">SQLite</span>
-              <span class="tag">PostgreSQL</span>
               <span class="tag">Firebase</span>
               <span class="tag">Firestore</span>
               <span class="tag">Azure Cloud</span>
@@ -1647,9 +1652,8 @@
         <h2 class="section-title">Selected Projects</h2>
 
         <p class="section-description">
-          A selection of professional and application
-          development projects, highlighting my technical
-          contributions and practical experience.
+          Showcasing my professional projects and practical
+          development experience.
         </p>
 
         <!-- Professional Projects -->
@@ -1695,15 +1699,30 @@
               <h4>My contributions</h4>
 
               <ul>
-                <li>Frontend and backend development.</li>
-                <li>Modular board management functionality.</li>
-                <li>Company-specific customization and access.</li>
+                <li>
+                  Frontend and backend development.
+                </li>
+
+                <li>
+                  Modular board management functionality.
+                </li>
+
+                <li>
+                  Company-specific customization and access.
+                </li>
               </ul>
 
+              <h4>Technology Stack</h4>
+
               <div class="tags">
-                <span class="tag">Fullstack</span>
-                <span class="tag">Web Application</span>
-                <span class="tag">Modular Architecture</span>
+                <span class="tag">React</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">Express.js</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">REST APIs</span>
+                <span class="tag">Azure Cloud</span>
+                <span class="tag">Git</span>
               </div>
 
             </article>
@@ -1738,20 +1757,31 @@
                 location-based data collection.
               </p>
 
-              <h4>Key features implemented</h4>
+              <h4>My contributions</h4>
 
               <ul>
-                <li>GPS integration and route recording.</li>
-                <li>Session tracking and geotagged annotations.</li>
-                <li>Offline support and SQLite data storage.</li>
+                <li>
+                  GPS integration and route recording.
+                </li>
+
+                <li>
+                  Session tracking and geotagged annotations.
+                </li>
+
+                <li>
+                  Offline support and SQLite data storage.
+                </li>
               </ul>
+
+              <h4>Technology Stack</h4>
 
               <div class="tags">
                 <span class="tag">React Native</span>
                 <span class="tag">TypeScript</span>
                 <span class="tag">SQLite</span>
-                <span class="tag">GPS</span>
+                <span class="tag">GPS Services</span>
                 <span class="tag">Azure Cloud</span>
+                <span class="tag">Git</span>
               </div>
 
             </article>
@@ -1800,6 +1830,8 @@
                 </li>
               </ul>
 
+              <h4>Technology Stack</h4>
+
               <div class="tags">
                 <span class="tag">React</span>
                 <span class="tag">TypeScript</span>
@@ -1822,9 +1854,8 @@
           </h3>
 
           <p class="section-description">
-            Earlier application development and website
-            projects demonstrating my technical foundation
-            and practical development experience.
+            Earlier web and mobile projects that demonstrate
+            my technical foundation.
           </p>
 
           <div class="projects-grid">
@@ -2001,8 +2032,8 @@
         <h2 class="section-title">Education</h2>
 
         <p class="section-description">
-          Educational background in application
-          development and engineering.
+          Educational background in application development
+          and engineering.
         </p>
 
         <div class="education-grid">
@@ -2085,9 +2116,8 @@
         </h2>
 
         <p class="section-description">
-          Feel free to get in touch to discuss software
-          development, professional opportunities
-          or potential collaborations.
+          Feel free to get in touch to discuss professional
+          opportunities and potential collaborations.
         </p>
 
         <div class="contact-grid">
