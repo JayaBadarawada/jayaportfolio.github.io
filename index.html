@@ -18,17 +18,17 @@
 
   <style>
 
-    /* ================= GLOBAL STYLES ================= */
+    /* ================= GLOBAL ================= */
 
     :root {
-      --background: #0b1120;
-      --surface: #111b2e;
-      --card: #152238;
-      --primary: #2dd4bf;
-      --primary-light: #99f6e4;
+      --background: #0d1421;
+      --surface: #111b2b;
+      --card: #162132;
+      --primary: #5eead4;
+      --primary-dark: #2dd4bf;
       --text: #f1f5f9;
-      --muted: #a0aec0;
-      --border: #26354b;
+      --muted: #a7b4c6;
+      --border: #29374a;
     }
 
     * {
@@ -39,7 +39,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 100px;
+      scroll-padding-top: 95px;
     }
 
     body {
@@ -48,6 +48,7 @@
       font-family: Inter, -apple-system, BlinkMacSystemFont,
         "Segoe UI", Arial, sans-serif;
       line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
 
     a {
@@ -60,44 +61,57 @@
     }
 
     img {
-      max-width: 100%;
       display: block;
+      max-width: 100%;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 5px;
     }
 
     .container {
       width: 90%;
-      max-width: 1150px;
-      margin: auto;
+      max-width: 1120px;
+      margin: 0 auto;
     }
 
     section {
-      padding: 90px 0;
+      padding: 85px 0;
     }
 
     .section-label {
       color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 3px;
       font-size: 12px;
       font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
       margin-bottom: 12px;
     }
 
     .section-title {
-      font-size: clamp(30px, 4vw, 42px);
+      font-size: clamp(30px, 4vw, 40px);
+      letter-spacing: -1.2px;
       line-height: 1.2;
       margin-bottom: 18px;
-      letter-spacing: -1px;
     }
 
     .section-description {
       color: var(--muted);
-      max-width: 680px;
-      margin-bottom: 40px;
+      max-width: 650px;
+      margin-bottom: 35px;
+      font-size: 15px;
     }
 
     .highlight {
       color: var(--primary);
+    }
+
+    .alternate-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
 
     /* ================= NAVIGATION ================= */
@@ -106,13 +120,13 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(11, 17, 32, 0.96);
+      background: rgba(13, 20, 33, 0.96);
       backdrop-filter: blur(15px);
       border-bottom: 1px solid var(--border);
     }
 
     nav {
-      min-height: 75px;
+      min-height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -120,7 +134,7 @@
     }
 
     .logo {
-      font-size: 23px;
+      font-size: 24px;
       font-weight: 800;
       letter-spacing: -1px;
     }
@@ -132,15 +146,15 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
       list-style: none;
+      gap: 25px;
     }
 
     .nav-links a {
       color: var(--muted);
       font-size: 14px;
       font-weight: 500;
-      transition: color 0.3s;
+      transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
@@ -149,10 +163,10 @@
 
     .menu-button {
       display: none;
+      background: none;
+      border: none;
       color: var(--text);
-      background: transparent;
-      border: 0;
-      font-size: 28px;
+      font-size: 26px;
       cursor: pointer;
     }
 
@@ -162,23 +176,23 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      padding: 13px 24px;
-      border-radius: 8px;
+      gap: 8px;
+      padding: 12px 23px;
+      border: 1px solid transparent;
+      border-radius: 7px;
       font-size: 14px;
       font-weight: 600;
-      transition: 0.3s;
-      border: 1px solid transparent;
+      transition: 0.25s ease;
     }
 
     .btn-primary {
       background: var(--primary);
-      color: #071b20;
+      color: #0d2024;
     }
 
     .btn-primary:hover {
-      background: var(--primary-light);
-      transform: translateY(-3px);
+      background: #99f6e4;
+      transform: translateY(-2px);
     }
 
     .btn-outline {
@@ -189,25 +203,25 @@
     .btn-outline:hover {
       border-color: var(--primary);
       color: var(--primary);
-      transform: translateY(-3px);
     }
 
     /* ================= HERO ================= */
 
     .hero {
-      min-height: 85vh;
+      min-height: 75vh;
       display: flex;
       align-items: center;
+      padding: 80px 0;
       background: radial-gradient(
         ellipse at 85% 30%,
-        rgba(45, 212, 191, 0.08),
-        transparent 50%
+        rgba(45, 212, 191, 0.045),
+        transparent 55%
       );
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
       align-items: center;
       gap: 65px;
     }
@@ -216,61 +230,61 @@
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      border: 1px solid rgba(45, 212, 191, 0.25);
-      background: rgba(45, 212, 191, 0.07);
-      padding: 7px 15px;
+      padding: 7px 14px;
+      background: rgba(94, 234, 212, 0.06);
+      border: 1px solid rgba(94, 234, 212, 0.18);
       border-radius: 30px;
       color: var(--primary);
-      font-size: 13px;
-      margin-bottom: 24px;
+      font-size: 12px;
+      margin-bottom: 25px;
     }
 
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       background: var(--primary);
       border-radius: 50%;
-      box-shadow: 0 0 12px var(--primary);
     }
 
     .hero h1 {
-      font-size: clamp(42px, 6vw, 72px);
-      line-height: 1.1;
-      letter-spacing: -3px;
-      margin-bottom: 20px;
+      font-size: clamp(40px, 5.5vw, 65px);
+      line-height: 1.12;
+      letter-spacing: -2.5px;
+      margin-bottom: 18px;
     }
 
     .hero-role {
-      font-size: clamp(19px, 3vw, 25px);
+      font-size: clamp(18px, 2.5vw, 23px);
       font-weight: 500;
       color: var(--primary);
       margin-bottom: 20px;
     }
 
     .hero-description {
-      max-width: 650px;
+      max-width: 620px;
+      font-size: 16px;
       color: var(--muted);
-      font-size: 17px;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
     .hero-buttons {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 30px;
+      margin-bottom: 25px;
     }
 
     .hero-location {
-      font-size: 14px;
       color: var(--muted);
+      font-size: 14px;
     }
 
+    /* ================= PROFILE PICTURE ================= */
+
     .profile-wrapper {
-      position: relative;
-      max-width: 340px;
-      margin: auto;
       width: 100%;
+      max-width: 295px;
+      margin: 0 auto;
     }
 
     .profile-image {
@@ -278,28 +292,25 @@
       aspect-ratio: 4 / 5;
       object-fit: cover;
       object-position: center;
-      border-radius: 22px;
-      border: 1px solid var(--border);
-      position: relative;
-      z-index: 1;
+      border: 1px solid #354256;
+      border-radius: 16px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
     }
 
-    .profile-wrapper::before {
-      content: "";
-      position: absolute;
-      inset: 18px -18px -18px 18px;
-      border: 2px solid var(--primary);
-      border-radius: 22px;
-      opacity: 0.45;
+    .profile-caption {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--muted);
     }
 
-    /* ================= TECH STRIP ================= */
+    /* ================= CORE TECHNOLOGIES ================= */
 
     .tech-strip {
-      padding: 28px 0;
       background: var(--surface);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
+      padding: 25px 0;
     }
 
     .tech-strip-inner {
@@ -311,41 +322,42 @@
     }
 
     .tech-strip span {
-      color: var(--muted);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
+      color: var(--muted);
     }
 
     .tech-strip .tech-heading {
       color: var(--primary);
-      font-size: 12px;
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
     }
 
     /* ================= ABOUT ================= */
 
     .about-grid {
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 50px;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 45px;
       align-items: start;
     }
 
     .about-text p {
       color: var(--muted);
+      font-size: 15px;
       margin-bottom: 18px;
     }
 
     .info-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 28px;
+      border-radius: 12px;
+      padding: 25px;
     }
 
     .info-row {
-      padding: 15px 0;
+      padding: 13px 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -354,354 +366,373 @@
     }
 
     .info-row:last-child {
-      border-bottom: 0;
       padding-bottom: 0;
+      border-bottom: none;
     }
 
     .info-row small {
-      color: var(--muted);
       display: block;
+      color: var(--muted);
       font-size: 12px;
       margin-bottom: 4px;
     }
 
     .info-row strong {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
     }
 
     /* ================= EXPERIENCE ================= */
 
-    .alternate-section {
-      background: var(--surface);
-    }
-
     .timeline {
-      position: relative;
-      border-left: 2px solid var(--border);
-      margin-left: 10px;
-      padding-left: 32px;
+      border-left: 1px solid var(--border);
+      margin-left: 7px;
+      padding-left: 30px;
     }
 
     .experience-card {
       position: relative;
+      padding: 27px;
+      margin-bottom: 22px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 30px;
-      margin-bottom: 25px;
-      transition: border-color 0.3s;
+      border-radius: 12px;
+      transition: border-color 0.25s;
+    }
+
+    .experience-card:last-child {
+      margin-bottom: 0;
     }
 
     .experience-card:hover {
-      border-color: var(--primary);
+      border-color: #42625f;
     }
 
     .experience-card::before {
       content: "";
       position: absolute;
-      left: -40px;
+      left: -37px;
       top: 32px;
-      width: 12px;
-      height: 12px;
-      border: 3px solid var(--surface);
-      border-radius: 50%;
+      width: 11px;
+      height: 11px;
       background: var(--primary);
+      border: 2px solid var(--surface);
+      border-radius: 50%;
     }
 
     .experience-header {
       display: flex;
-      align-items: flex-start;
       justify-content: space-between;
+      align-items: flex-start;
       flex-wrap: wrap;
       gap: 12px;
       margin-bottom: 15px;
     }
 
     .experience-card h3 {
-      font-size: 21px;
-      margin-bottom: 3px;
+      font-size: 20px;
+      line-height: 1.4;
+      margin-bottom: 4px;
     }
 
     .company {
       color: var(--primary);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
     }
 
     .date {
       color: var(--muted);
       background: var(--background);
-      padding: 6px 12px;
-      border-radius: 6px;
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 5px;
       font-size: 12px;
     }
 
-    .experience-card p,
+    .experience-card .description,
     .experience-card li {
       color: var(--muted);
-      font-size: 15px;
+      font-size: 14px;
     }
 
     .experience-card ul {
-      padding-left: 20px;
-      margin-top: 10px;
+      padding-left: 18px;
+      margin-top: 12px;
     }
 
     .experience-card li {
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
-    /* ================= TECHNOLOGY TAGS ================= */
+    /* ================= TAGS ================= */
 
     .tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 20px;
+      gap: 7px;
+      margin-top: 18px;
     }
 
     .tag {
       display: inline-block;
-      padding: 5px 11px;
-      background: rgba(45, 212, 191, 0.07);
-      color: var(--primary-light);
-      border: 1px solid rgba(45, 212, 191, 0.15);
+      padding: 4px 10px;
       border-radius: 5px;
+      background: rgba(94, 234, 212, 0.055);
+      border: 1px solid rgba(94, 234, 212, 0.13);
+      color: #a5e9df;
       font-size: 12px;
+    }
+
+    /* ================= ICONS ================= */
+
+    .icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: rgba(94, 234, 212, 0.07);
+      border: 1px solid rgba(94, 234, 212, 0.12);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-box svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     /* ================= SKILLS ================= */
 
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
     }
 
     .skill-card {
+      padding: 25px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px;
-      transition: 0.3s;
+      border-radius: 12px;
+      transition: 0.25s ease;
     }
 
     .skill-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--primary);
+      border-color: #42625f;
+      transform: translateY(-3px);
     }
 
-    .skill-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
-      background: rgba(45, 212, 191, 0.1);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      font-weight: 700;
-      margin-bottom: 20px;
+    .skill-card .icon-box {
+      margin-bottom: 18px;
     }
 
     .skill-card h3 {
-      font-size: 18px;
-      margin-bottom: 12px;
+      font-size: 17px;
+      margin-bottom: 10px;
     }
 
     .skill-card p {
-      font-size: 14px;
       color: var(--muted);
+      font-size: 14px;
     }
 
     /* ================= PROJECTS ================= */
 
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 25px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
     }
 
     .project-card {
+      display: flex;
+      flex-direction: column;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      transition: 0.3s;
+      border-radius: 13px;
+      padding: 28px;
+      transition: 0.25s ease;
     }
 
     .project-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--primary);
+      border-color: #42625f;
+      transform: translateY(-3px);
     }
 
-    .project-visual {
-      min-height: 190px;
-      padding: 35px;
+    .project-top {
       display: flex;
-      flex-direction: column;
-      justify-content: center;
       align-items: center;
-      background: linear-gradient(
-        135deg,
-        #142c40,
-        #103a3e
-      );
-      border-bottom: 1px solid var(--border);
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 22px;
     }
 
-    .project-symbol {
+    .project-badge {
+      color: var(--muted);
+      font-size: 11px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 10px;
+      text-align: center;
+    }
+
+    .project-badge.current {
       color: var(--primary);
-      margin-bottom: 15px;
-    }
-
-    .project-symbol svg {
-      width: 65px;
-      height: 65px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .project-visual span {
-      font-size: 12px;
-      color: var(--primary-light);
-      text-transform: uppercase;
-      letter-spacing: 3px;
-    }
-
-    .project-content {
-      padding: 28px;
+      background: rgba(94, 234, 212, 0.06);
+      border-color: rgba(94, 234, 212, 0.18);
     }
 
     .project-category {
       color: var(--primary);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-bottom: 10px;
+      letter-spacing: 1.2px;
+      margin-bottom: 9px;
     }
 
-    .project-content h3 {
-      font-size: 22px;
+    .project-card h3 {
+      font-size: 21px;
       line-height: 1.4;
-      margin-bottom: 12px;
+      margin-bottom: 13px;
     }
 
-    .project-content p {
+    .project-card .project-description {
       color: var(--muted);
       font-size: 14px;
-      margin-bottom: 12px;
+      margin-bottom: 18px;
     }
 
-    .project-content ul {
+    .project-card h4 {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .project-card ul {
       padding-left: 18px;
       color: var(--muted);
       font-size: 14px;
+      margin-bottom: 20px;
     }
 
-    .project-content li {
-      margin-bottom: 5px;
+    .project-card li {
+      margin-bottom: 6px;
     }
 
-    .project-image {
-      width: 100%;
-      height: 220px;
-      object-fit: contain;
-      background: var(--background);
-      padding: 15px;
-      border-bottom: 1px solid var(--border);
+    .project-card .tags {
+      margin-top: auto;
+      padding-top: 15px;
     }
 
-    .other-projects {
-      margin-top: 65px;
+    .professional-projects {
+      margin-bottom: 50px;
     }
 
-    .other-projects h2 {
-      font-size: 26px;
-      margin-bottom: 25px;
+    .project-section-heading {
+      font-size: 23px;
+      margin-bottom: 22px;
+      letter-spacing: -0.5px;
     }
 
-    .other-projects .projects-grid {
-      grid-template-columns: repeat(3, 1fr);
+    .additional-projects {
+      border-top: 1px solid var(--border);
+      padding-top: 35px;
     }
 
-    .other-projects .project-content h3 {
-      font-size: 18px;
+    .additional-projects .project-card {
+      padding: 24px;
+    }
+
+    .additional-projects .project-card h3 {
+      font-size: 19px;
+    }
+
+    .additional-projects .project-description {
+      margin-bottom: 10px;
     }
 
     /* ================= EDUCATION ================= */
 
     .education-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 25px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
     }
 
     .education-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 30px;
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .education-card .icon-box {
+      margin-bottom: 20px;
     }
 
     .education-card .year {
       color: var(--primary);
       font-size: 13px;
-      margin-bottom: 12px;
       font-weight: 600;
+      margin-bottom: 10px;
     }
 
     .education-card h3 {
-      font-size: 21px;
+      font-size: 20px;
       margin-bottom: 10px;
     }
 
     .education-card p {
       color: var(--muted);
-      font-size: 15px;
+      font-size: 14px;
     }
 
     /* ================= LANGUAGES ================= */
 
+    .language-heading {
+      font-size: 23px;
+      margin-top: 40px;
+      margin-bottom: 20px;
+    }
+
     .languages-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
-      margin-top: 25px;
     }
 
     .language-card {
-      padding: 22px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
+      padding: 22px;
     }
 
     .language-card h3 {
-      font-size: 17px;
-      margin-bottom: 5px;
+      font-size: 16px;
+      margin-bottom: 4px;
     }
 
     .language-card p {
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13px;
     }
 
     /* ================= CONTACT ================= */
 
     .contact-section {
       text-align: center;
-      background: radial-gradient(
-        ellipse at center,
-        rgba(45, 212, 191, 0.07),
-        transparent 70%
-      );
+      background: var(--surface);
+      border-top: 1px solid var(--border);
     }
 
     .contact-section .section-description {
@@ -711,34 +742,36 @@
 
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
-      margin: 40px 0;
+      margin: 35px 0;
     }
 
     .contact-card {
-      padding: 28px 15px;
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      transition: 0.3s;
+      padding: 25px 15px;
       overflow-wrap: anywhere;
     }
 
-    .contact-card:hover {
-      border-color: var(--primary);
+    .contact-card .icon-box {
+      margin: 0 auto 15px;
     }
 
     .contact-card h3 {
-      color: var(--primary);
       font-size: 14px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .contact-card p,
     .contact-card a {
+      color: var(--muted);
       font-size: 14px;
-      color: var(--text);
+    }
+
+    .contact-card a:hover {
+      color: var(--primary);
     }
 
     .social-links {
@@ -751,7 +784,7 @@
     .reference-text {
       color: var(--muted);
       font-size: 13px;
-      margin-top: 30px;
+      margin-top: 28px;
     }
 
     /* ================= FOOTER ================= */
@@ -759,8 +792,8 @@
     footer {
       border-top: 1px solid var(--border);
       padding: 25px 0;
+      font-size: 12px;
       color: var(--muted);
-      font-size: 13px;
     }
 
     .footer-content {
@@ -775,20 +808,6 @@
       color: var(--primary);
     }
 
-    /* ================= ANIMATION ================= */
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s ease,
-                  transform 0.6s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     /* ================= RESPONSIVE ================= */
 
     @media (max-width: 950px) {
@@ -797,17 +816,14 @@
         gap: 35px;
       }
 
-      .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .other-projects .projects-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
       .nav-links {
-        gap: 16px;
+        gap: 15px;
       }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
     }
 
     @media (max-width: 768px) {
@@ -823,7 +839,7 @@
       .nav-links {
         display: none;
         position: absolute;
-        top: 75px;
+        top: 72px;
         left: 0;
         width: 100%;
         background: var(--surface);
@@ -839,28 +855,25 @@
 
       .hero {
         min-height: auto;
-        padding: 65px 0;
+        padding: 55px 0;
       }
 
       .hero-grid {
         grid-template-columns: 1fr;
+        gap: 35px;
       }
 
       .hero h1 {
-        letter-spacing: -2px;
+        letter-spacing: -1.5px;
       }
 
       .profile-wrapper {
-        max-width: 250px;
-        margin: 15px auto;
+        max-width: 230px;
       }
 
       .about-grid,
       .projects-grid,
-      .education-grid {
-        grid-template-columns: 1fr;
-      }
-
+      .education-grid,
       .contact-grid {
         grid-template-columns: 1fr;
       }
@@ -874,18 +887,18 @@
       }
 
       .experience-card::before {
-        left: -28px;
+        left: -27px;
       }
 
       .languages-grid {
         grid-template-columns: 1fr;
       }
+
     }
 
     @media (max-width: 480px) {
 
-      .skills-grid,
-      .other-projects .projects-grid {
+      .skills-grid {
         grid-template-columns: 1fr;
       }
 
@@ -902,8 +915,21 @@
       }
 
       .tech-strip span {
-        font-size: 13px;
+        font-size: 12px;
       }
+
+      .project-card {
+        padding: 22px;
+      }
+
+      .project-card h3 {
+        font-size: 19px;
+      }
+
+      .social-links .btn {
+        width: 100%;
+      }
+
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -919,16 +945,110 @@
         animation: none !important;
       }
 
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
     }
 
   </style>
 </head>
 
 <body>
+
+  <!-- ================= SVG ICON LIBRARY ================= -->
+
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    style="display: none;"
+    aria-hidden="true"
+  >
+
+    <symbol id="icon-code" viewBox="0 0 24 24">
+      <path d="m8 6-6 6 6 6"/>
+      <path d="m16 6 6 6-6 6"/>
+      <path d="m14 3-4 18"/>
+    </symbol>
+
+    <symbol id="icon-mobile" viewBox="0 0 24 24">
+      <rect x="6" y="2" width="12" height="20" rx="3"/>
+      <path d="M10 5h4M11 19h2"/>
+    </symbol>
+
+    <symbol id="icon-server" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="7" rx="2"/>
+      <rect x="3" y="14" width="18" height="7" rx="2"/>
+      <path d="M7 6.5h.01M7 17.5h.01"/>
+      <path d="M11 6.5h6M11 17.5h6"/>
+    </symbol>
+
+    <symbol id="icon-database" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="5" rx="8" ry="3"/>
+      <path d="M4 5v14c0 4 16 4 16 0V5"/>
+      <path d="M4 12c0 4 16 4 16 0"/>
+    </symbol>
+
+    <symbol id="icon-location" viewBox="0 0 24 24">
+      <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
+      <circle cx="12" cy="10" r="3"/>
+    </symbol>
+
+    <symbol id="icon-tools" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2"/>
+      <path d="m7 9 3 3-3 3M13 15h4"/>
+    </symbol>
+
+    <symbol id="icon-board" viewBox="0 0 24 24">
+      <rect x="2" y="3" width="20" height="18" rx="2"/>
+      <path d="M2 8h20M8 8v13"/>
+      <rect x="11" y="11" width="8" height="3" rx="1"/>
+      <path d="M11 17h3M16 17h3"/>
+    </symbol>
+
+    <symbol id="icon-route" viewBox="0 0 24 24">
+      <circle cx="5" cy="18" r="3"/>
+      <circle cx="19" cy="5" r="3"/>
+      <path d="M8 18h8a4 4 0 0 0 0-8H8a3 3 0 0 1 0-6h8"/>
+    </symbol>
+
+    <symbol id="icon-chat" viewBox="0 0 24 24">
+      <path d="M21 11a9 9 0 0 1-9 9H4l2-4a9 9 0 1 1 15-5Z"/>
+      <path d="M8 10h8M8 14h5"/>
+    </symbol>
+
+    <symbol id="icon-leaf" viewBox="0 0 24 24">
+      <path d="M20 3C8 3 3 8 5 15s15 6 15-12Z"/>
+      <path d="M3 21 15 9"/>
+    </symbol>
+
+    <symbol id="icon-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <ellipse cx="12" cy="12" rx="4" ry="9"/>
+      <path d="M3 12h18"/>
+    </symbol>
+
+    <symbol id="icon-camera" viewBox="0 0 24 24">
+      <path d="M3 7h4l2-3h6l2 3h4v13H3Z"/>
+      <circle cx="12" cy="13" r="4"/>
+    </symbol>
+
+    <symbol id="icon-window" viewBox="0 0 24 24">
+      <rect x="2" y="3" width="20" height="18" rx="2"/>
+      <path d="M2 8h20M6 5.5h.01M9 5.5h.01"/>
+      <path d="M6 12h5M6 16h12"/>
+    </symbol>
+
+    <symbol id="icon-education" viewBox="0 0 24 24">
+      <path d="m2 9 10-5 10 5-10 5Z"/>
+      <path d="M6 11v6c4 3 8 3 12 0v-6M22 9v8"/>
+    </symbol>
+
+    <symbol id="icon-mail" viewBox="0 0 24 24">
+      <rect x="2" y="4" width="20" height="16" rx="2"/>
+      <path d="m2 6 10 7L22 6"/>
+    </symbol>
+
+    <symbol id="icon-phone" viewBox="0 0 24 24">
+      <path d="M6 3H3c-1 10 8 19 18 18v-4l-5-3-3 3a13 13 0 0 1-6-6l3-3-3-5Z"/>
+    </symbol>
+
+  </svg>
 
   <!-- ================= NAVIGATION ================= -->
 
@@ -950,6 +1070,7 @@
       </button>
 
       <ul class="nav-links" id="navLinks">
+
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
@@ -957,660 +1078,292 @@
         <li><a href="#projects">Projects</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
+
       </ul>
 
     </nav>
   </header>
 
-  <!-- ================= HERO ================= -->
+  <main>
 
-  <section class="hero" id="home">
-    <div class="container hero-grid">
+    <!-- ================= HERO ================= -->
 
-      <div class="hero-content">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
 
-        <div class="status">
-          <span class="status-dot"></span>
-          Currently working at Lynoit AB
-        </div>
+        <div class="hero-content">
 
-        <h1>
-          Hi, I'm<br />
-          Jaya <span class="highlight">Badarawada.</span>
-        </h1>
-
-        <h2 class="hero-role">
-          Frontend · Mobile App · Fullstack Developer
-        </h2>
-
-        <p class="hero-description">
-          Building responsive web applications, cross-platform
-          mobile experiences and modular fullstack solutions.
-          Experienced in React, React Native, TypeScript,
-          Android development and system integration.
-        </p>
-
-        <div class="hero-buttons">
-
-          <a href="#projects" class="btn btn-primary">
-            Explore My Work &rarr;
-          </a>
-
-          <a
-            href="images/JayaBadarawada_CV.pdf"
-            class="btn btn-outline"
-            download
-          >
-            Download CV &darr;
-          </a>
-
-        </div>
-
-        <p class="hero-location">
-          Based in Gothenburg, Sweden
-        </p>
-
-      </div>
-
-      <div class="profile-wrapper">
-
-        <img
-          src="images/user.jpg"
-          class="profile-image"
-          alt="Jaya Badarawada"
-        />
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ================= TECH STACK ================= -->
-
-  <div class="tech-strip">
-    <div class="container tech-strip-inner">
-
-      <span class="tech-heading">Core Technologies</span>
-      <span>React</span>
-      <span>React Native</span>
-      <span>TypeScript</span>
-      <span>Android</span>
-      <span>Node.js</span>
-      <span>SQLite</span>
-      <span>REST APIs</span>
-
-    </div>
-  </div>
-
-  <!-- ================= ABOUT ================= -->
-
-  <section id="about">
-    <div class="container">
-
-      <p class="section-label">01 / About</p>
-
-      <h2 class="section-title">About Me</h2>
-
-      <div class="about-grid">
-
-        <div class="about-text">
-
-          <p>
-            I am a frontend and mobile application developer
-            based in Gothenburg, Sweden, with professional
-            experience in React, React Native, TypeScript
-            and fullstack development.
-          </p>
-
-          <p>
-            Currently, I work as a Fullstack Developer at
-            Lynoit AB, contributing to the development of
-            Studio Board and Community Board, with a focus
-            on modular frontend and backend solutions.
-          </p>
-
-          <p>
-            My mobile development experience includes
-            cross-platform applications, GPS integration,
-            route recording, session tracking, offline
-            functionality and local data storage using SQLite.
-          </p>
-
-          <p>
-            I also have practical experience in native Android
-            development using Java through academic projects,
-            theoretical knowledge of Kotlin and familiarity
-            with Swift for iOS development.
-          </p>
-
-          <p>
-            With a previous background in technical recruitment,
-            I bring an understanding of communication,
-            collaboration and technical requirements to my
-            software development career. I enjoy learning new
-            technologies and building practical, user-focused
-            digital solutions.
-          </p>
-
-        </div>
-
-        <div class="info-card">
-
-          <div class="info-row">
-            <small>Current Position</small>
-            <strong>Fullstack Developer</strong>
+          <div class="status">
+            <span class="status-dot"></span>
+            Fullstack Developer at Lynoit AB
           </div>
 
-          <div class="info-row">
-            <small>Company</small>
-            <strong>Lynoit AB</strong>
-          </div>
-
-          <div class="info-row">
-            <small>Location</small>
-            <strong>Gothenburg, Sweden</strong>
-          </div>
-
-          <div class="info-row">
-            <small>Specialization</small>
-            <strong>Web &amp; Mobile Application Development</strong>
-          </div>
-
-          <div class="info-row">
-            <small>Education</small>
-            <strong>Application Development, IT-Högskolan</strong>
-          </div>
-
-          <div class="info-row">
-            <small>Languages</small>
-            <strong>English, Swedish, Hindi</strong>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ================= EXPERIENCE ================= -->
-
-  <section id="experience" class="alternate-section">
-    <div class="container">
-
-      <p class="section-label">02 / Career</p>
-
-      <h2 class="section-title">Professional Experience</h2>
-
-      <p class="section-description">
-        My journey through software development,
-        mobile applications and technical recruitment.
-      </p>
-
-      <div class="timeline">
-
-        <!-- Lynoit Current Role -->
-
-        <article class="experience-card">
-
-          <div class="experience-header">
-
-            <div>
-              <h3>Fullstack Developer</h3>
-              <p class="company">Lynoit AB</p>
-            </div>
-
-            <span class="date">
-              Oct 2026 – Present
-            </span>
-
-          </div>
-
-          <p>
-            Contributing to frontend and backend development
-            for Studio Board and Community Board.
-          </p>
-
-          <ul>
-            <li>
-              Developing a modular solution for managing
-              and customizing boards across different companies.
-            </li>
-
-            <li>
-              Supporting company-specific access to Studio
-              Board and Community Board.
-            </li>
-
-            <li>
-              Working on functionality across both frontend
-              and backend components.
-            </li>
-          </ul>
-
-          <div class="tags">
-            <span class="tag">Frontend</span>
-            <span class="tag">Backend</span>
-            <span class="tag">Fullstack Development</span>
-            <span class="tag">Modular Applications</span>
-          </div>
-
-        </article>
-
-        <!-- Lynoit Internship -->
-
-        <article class="experience-card">
-
-          <div class="experience-header">
-
-            <div>
-              <h3>Web &amp; App Developer Intern</h3>
-              <p class="company">Lynoit AB</p>
-            </div>
-
-            <span class="date">
-              Feb 2026 – Sep 2026
-            </span>
-
-          </div>
-
-          <p>
-            Developed a cross-platform mobile application
-            for road annotation and field testing.
-          </p>
-
-          <ul>
-            <li>
-              Implemented GPS integration and route recording.
-            </li>
-
-            <li>
-              Developed session tracking and geotagged
-              annotation functionality.
-            </li>
-
-            <li>
-              Implemented offline support and local
-              data persistence using SQLite.
-            </li>
-
-            <li>
-              Worked with React Native, TypeScript,
-              Git and Azure Cloud.
-            </li>
-          </ul>
-
-          <div class="tags">
-            <span class="tag">React Native</span>
-            <span class="tag">TypeScript</span>
-            <span class="tag">SQLite</span>
-            <span class="tag">GPS</span>
-            <span class="tag">Offline Support</span>
-            <span class="tag">Azure Cloud</span>
-            <span class="tag">Git</span>
-          </div>
-
-        </article>
-
-        <!-- Technogarden -->
-
-        <article class="experience-card">
-
-          <div class="experience-header">
-
-            <div>
-              <h3>Frontend Developer Intern</h3>
-              <p class="company">Technogarden AB</p>
-            </div>
-
-            <span class="date">
-              Feb 2024 – Jun 2024
-            </span>
-
-          </div>
-
-          <p>
-            Developed the frontend for an interactive chat
-            feature within the internal DGGG application.
-          </p>
-
-          <ul>
-            <li>
-              Implemented the user interface for the
-              interactive chat functionality.
-            </li>
-
-            <li>
-              Worked with React, TypeScript, Firebase
-              and Git during development.
-            </li>
-          </ul>
-
-          <div class="tags">
-            <span class="tag">React</span>
-            <span class="tag">TypeScript</span>
-            <span class="tag">Firebase</span>
-            <span class="tag">Git</span>
-          </div>
-
-        </article>
-
-        <!-- Recruitment -->
-
-        <article class="experience-card">
-
-          <div class="experience-header">
-
-            <div>
-              <h3>Technical Recruiter</h3>
-
-              <p class="company">
-                CPG &amp; Wings International
-              </p>
-            </div>
-
-            <span class="date">2.5 Years</span>
-
-          </div>
-
-          <p>
-            Managed end-to-end recruitment processes for
-            IT and non-IT positions, including job posting,
-            candidate sourcing, interviewing and onboarding.
-          </p>
-
-          <div class="tags">
-            <span class="tag">Technical Recruitment</span>
-            <span class="tag">Communication</span>
-            <span class="tag">Candidate Management</span>
-          </div>
-
-        </article>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ================= SKILLS ================= -->
-
-  <section id="skills">
-    <div class="container">
-
-      <p class="section-label">03 / Expertise</p>
-
-      <h2 class="section-title">Technical Skills</h2>
-
-      <p class="section-description">
-        Technologies and development tools I have worked
-        with through professional experience and academic
-        projects.
-      </p>
-
-      <div class="skills-grid">
-
-        <article class="skill-card">
-
-          <div class="skill-icon">&lt;/&gt;</div>
-
-          <h3>Frontend Development</h3>
-
-          <p>
-            Responsive and interactive web application
+          <h1>
+            Hi, I'm<br />
+            Jaya <span class="highlight">Badarawada.</span>
+          </h1>
+
+          <h2 class="hero-role">
+            Frontend · Mobile App · Fullstack Developer
+          </h2>
+
+          <p class="hero-description">
+            Software developer focused on building responsive
+            web applications, cross-platform mobile experiences
+            and modular fullstack solutions. Experienced in
+            React, React Native, TypeScript and application
             development.
           </p>
 
-          <div class="tags">
-            <span class="tag">React.js</span>
-            <span class="tag">TypeScript</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">HTML5</span>
-            <span class="tag">CSS3</span>
-            <span class="tag">Responsive Design</span>
+          <div class="hero-buttons">
+
+            <a href="#projects" class="btn btn-primary">
+              Explore My Work &rarr;
+            </a>
+
+            <a
+              href="images/JayaBadarawada_CV.pdf"
+              class="btn btn-outline"
+              download
+            >
+              Download CV &darr;
+            </a>
+
           </div>
 
-        </article>
-
-        <article class="skill-card">
-
-          <div class="skill-icon">M</div>
-
-          <h3>Mobile App Development</h3>
-
-          <p>
-            Cross-platform mobile applications and
-            native Android development knowledge.
+          <p class="hero-location">
+            Based in Gothenburg, Sweden
           </p>
 
-          <div class="tags">
-            <span class="tag">React Native</span>
-            <span class="tag">Expo</span>
-            <span class="tag">Android</span>
-            <span class="tag">Java</span>
-            <span class="tag">Swift</span>
-            <span class="tag">Kotlin (Theory)</span>
-            <span class="tag">Android Studio</span>
-          </div>
+        </div>
 
-        </article>
+        <div class="profile-wrapper">
 
-        <article class="skill-card">
+          <img
+            src="images/user.jpg"
+            class="profile-image"
+            alt="Jaya Badarawada"
+          />
 
-          <div class="skill-icon">{ }</div>
-
-          <h3>Backend &amp; APIs</h3>
-
-          <p>
-            Backend development, API integration
-            and application functionality.
+          <p class="profile-caption">
+            Software Developer · Gothenburg, Sweden
           </p>
 
-          <div class="tags">
-            <span class="tag">Node.js</span>
-            <span class="tag">Express.js</span>
-            <span class="tag">REST APIs</span>
-            <span class="tag">Authentication</span>
-            <span class="tag">CRUD</span>
-            <span class="tag">JSON</span>
-          </div>
-
-        </article>
-
-        <article class="skill-card">
-
-          <div class="skill-icon">DB</div>
-
-          <h3>Databases &amp; Cloud</h3>
-
-          <p>
-            Local data storage, database integration
-            and cloud technologies.
-          </p>
-
-          <div class="tags">
-            <span class="tag">SQL</span>
-            <span class="tag">SQLite</span>
-            <span class="tag">PostgreSQL</span>
-            <span class="tag">Firebase</span>
-            <span class="tag">Firestore</span>
-            <span class="tag">Azure Cloud</span>
-          </div>
-
-        </article>
-
-        <article class="skill-card">
-
-          <div class="skill-icon">GPS</div>
-
-          <h3>Mobile System Integration</h3>
-
-          <p>
-            Location-based functionality and offline
-            mobile application capabilities.
-          </p>
-
-          <div class="tags">
-            <span class="tag">GPS Integration</span>
-            <span class="tag">Route Recording</span>
-            <span class="tag">Session Tracking</span>
-            <span class="tag">Geotagging</span>
-            <span class="tag">Offline Support</span>
-          </div>
-
-        </article>
-
-        <article class="skill-card">
-
-          <div class="skill-icon">DEV</div>
-
-          <h3>Development Tools</h3>
-
-          <p>
-            Tools for development, version control,
-            API testing and interface design.
-          </p>
-
-          <div class="tags">
-            <span class="tag">Git</span>
-            <span class="tag">GitHub</span>
-            <span class="tag">Postman</span>
-            <span class="tag">VS Code</span>
-            <span class="tag">Xcode</span>
-            <span class="tag">Figma</span>
-          </div>
-
-        </article>
+        </div>
 
       </div>
+    </section>
 
+    <!-- ================= CORE TECHNOLOGIES ================= -->
+
+    <div class="tech-strip">
+      <div class="container tech-strip-inner">
+
+        <span class="tech-heading">Core Technologies</span>
+        <span>React</span>
+        <span>React Native</span>
+        <span>TypeScript</span>
+        <span>Android</span>
+        <span>Node.js</span>
+        <span>SQLite</span>
+        <span>REST APIs</span>
+
+      </div>
     </div>
-  </section>
 
-  <!-- ================= PROJECTS ================= -->
+    <!-- ================= ABOUT ================= -->
 
-  <section id="projects" class="alternate-section">
-    <div class="container">
+    <section id="about">
+      <div class="container">
 
-      <p class="section-label">04 / Portfolio</p>
+        <p class="section-label">01 / About</p>
 
-      <h2 class="section-title">Selected Projects</h2>
+        <h2 class="section-title">About Me</h2>
 
-      <p class="section-description">
-        A selection of professional, academic and client
-        projects demonstrating my experience in web and
-        mobile application development.
-      </p>
+        <div class="about-grid">
 
-      <div class="projects-grid">
+          <div class="about-text">
 
-        <!-- Studio Board -->
+            <p>
+              I am a frontend and mobile application developer
+              based in Gothenburg, Sweden, with professional
+              experience in React, React Native, TypeScript
+              and fullstack development.
+            </p>
 
-        <article class="project-card">
+            <p>
+              Currently, I work as a Fullstack Developer at
+              Lynoit AB, contributing to the frontend and
+              backend development of Studio Board and
+              Community Board.
+            </p>
 
-          <div class="project-visual">
+            <p>
+              My mobile development experience includes
+              cross-platform applications, GPS integration,
+              route recording, offline functionality,
+              SQLite and REST APIs. I also have practical
+              experience in native Android development
+              using Java through academic projects and
+              theoretical knowledge of Kotlin.
+            </p>
 
-            <div class="project-symbol">
+            <p>
+              My previous background in technical recruitment
+              complements my development experience with
+              communication, collaboration and an understanding
+              of technical requirements. I enjoy solving
+              problems, learning new technologies and
+              developing practical, user-focused applications.
+            </p>
 
-              <svg viewBox="0 0 64 64" aria-hidden="true">
-                <rect x="5" y="7" width="54" height="50" rx="5"/>
-                <path d="M5 18h54"/>
-                <path d="M21 18v39"/>
-                <rect x="28" y="25" width="23" height="10" rx="2"/>
-                <rect x="28" y="41" width="10" height="9" rx="2"/>
-                <rect x="42" y="41" width="9" height="9" rx="2"/>
-                <path d="M11 26h4M11 34h4M11 42h4"/>
-              </svg>
+          </div>
+
+          <div class="info-card">
+
+            <div class="info-row">
+              <small>Current Role</small>
+              <strong>Fullstack Developer</strong>
+            </div>
+
+            <div class="info-row">
+              <small>Company</small>
+              <strong>Lynoit AB</strong>
+            </div>
+
+            <div class="info-row">
+              <small>Location</small>
+              <strong>Gothenburg, Sweden</strong>
+            </div>
+
+            <div class="info-row">
+              <small>Specialization</small>
+              <strong>Web &amp; Mobile Development</strong>
+            </div>
+
+            <div class="info-row">
+              <small>Education</small>
+              <strong>Application Development, IT-Högskolan</strong>
+            </div>
+
+            <div class="info-row">
+              <small>Languages</small>
+              <strong>English, Swedish, Hindi</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+
+    <section id="experience" class="alternate-section">
+      <div class="container">
+
+        <p class="section-label">02 / Career</p>
+
+        <h2 class="section-title">
+          Professional Experience
+        </h2>
+
+        <p class="section-description">
+          Professional experience in software development,
+          mobile applications and technical recruitment.
+        </p>
+
+        <div class="timeline">
+
+          <!-- Current Role -->
+
+          <article class="experience-card">
+
+            <div class="experience-header">
+
+              <div>
+                <h3>Fullstack Developer</h3>
+                <p class="company">Lynoit AB</p>
+              </div>
+
+              <span class="date">
+                Oct 2026 – Present
+              </span>
 
             </div>
 
-            <span>Fullstack Application</span>
-
-          </div>
-
-          <div class="project-content">
-
-            <p class="project-category">
-              Lynoit AB · Current Project
+            <p class="description">
+              Working on frontend and backend development
+              for Studio Board and Community Board.
             </p>
-
-            <h3>Studio Board &amp; Community Board</h3>
-
-            <p>
-              A modular board management solution designed
-              to support different company requirements
-              and company-specific access.
-            </p>
-
-            <p><strong>My contributions:</strong></p>
 
             <ul>
-              <li>Frontend and backend development.</li>
 
               <li>
-                Modular board management and customization.
+                Developing a modular board management
+                solution for different companies.
               </li>
 
               <li>
-                Company-specific access to Studio Board
-                and Community Board.
+                Enabling administrators to manage and
+                customize boards according to company needs.
               </li>
+
+              <li>
+                Supporting company-specific access to
+                Studio Board and Community Board.
+              </li>
+
             </ul>
 
             <div class="tags">
-              <span class="tag">Fullstack</span>
-              <span class="tag">Web Application</span>
-              <span class="tag">Modular Architecture</span>
+              <span class="tag">Frontend</span>
+              <span class="tag">Backend</span>
+              <span class="tag">Fullstack Development</span>
+              <span class="tag">Modular Applications</span>
             </div>
 
-          </div>
+          </article>
 
-        </article>
+          <!-- Lynoit Internship -->
 
-        <!-- Road Annotator -->
+          <article class="experience-card">
 
-        <article class="project-card">
+            <div class="experience-header">
 
-          <div class="project-visual">
+              <div>
+                <h3>Web &amp; App Developer Intern</h3>
+                <p class="company">Lynoit AB</p>
+              </div>
 
-            <div class="project-symbol">
-
-              <svg viewBox="0 0 64 64" aria-hidden="true">
-                <rect x="13" y="3" width="38" height="58" rx="6"/>
-                <path d="M26 9h12M28 55h8"/>
-                <path d="M20 42l9-10 9 5 7-12"/>
-                <circle cx="20" cy="42" r="3"/>
-                <circle cx="29" cy="32" r="3"/>
-                <circle cx="38" cy="37" r="3"/>
-                <circle cx="45" cy="25" r="3"/>
-              </svg>
+              <span class="date">
+                Feb 2026 – Sep 2026
+              </span>
 
             </div>
 
-            <span>Mobile Application</span>
-
-          </div>
-
-          <div class="project-content">
-
-            <p class="project-category">
-              Lynoit AB · Professional Internship
+            <p class="description">
+              Developed a cross-platform mobile application
+              for road annotation and field testing.
             </p>
-
-            <h3>Road Annotation &amp; Field Testing App</h3>
-
-            <p>
-              A cross-platform mobile application developed
-              for road annotation and field testing, supporting
-              location-based data collection.
-            </p>
-
-            <p><strong>Key features:</strong></p>
 
             <ul>
-              <li>GPS integration and route recording.</li>
-              <li>Session tracking and geotagged annotations.</li>
-              <li>Offline functionality.</li>
-              <li>Local data storage using SQLite.</li>
+
+              <li>
+                Implemented GPS integration and route recording.
+              </li>
+
+              <li>
+                Developed session tracking and geotagged
+                annotation functionality.
+              </li>
+
+              <li>
+                Implemented offline support and local
+                data storage using SQLite.
+              </li>
+
             </ul>
 
             <div class="tags">
@@ -1619,50 +1372,32 @@
               <span class="tag">SQLite</span>
               <span class="tag">GPS</span>
               <span class="tag">Azure Cloud</span>
+              <span class="tag">Git</span>
             </div>
 
-          </div>
+          </article>
 
-        </article>
+          <!-- Technogarden -->
 
-        <!-- DGGG -->
+          <article class="experience-card">
 
-        <article class="project-card">
+            <div class="experience-header">
 
-          <div class="project-visual">
+              <div>
+                <h3>Frontend Developer Intern</h3>
+                <p class="company">Technogarden AB</p>
+              </div>
 
-            <div class="project-symbol">
-
-              <svg viewBox="0 0 64 64" aria-hidden="true">
-                <path d="M7 10h39a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5H23L10 51v-9H7a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5z"/>
-                <path d="M55 22h3a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4h-5v7l-11-7H27"/>
-                <path d="M12 21h29M12 30h21"/>
-              </svg>
+              <span class="date">
+                Feb 2024 – Jun 2024
+              </span>
 
             </div>
 
-            <span>Interactive Chat</span>
-
-          </div>
-
-          <div class="project-content">
-
-            <p class="project-category">
-              Technogarden AB · Professional Internship
-            </p>
-
-            <h3>DGGG Employee Application</h3>
-
-            <p>
-              An internal employee engagement application
-              that encourages positive activities and
-              communication among employees.
-            </p>
-
-            <p>
-              My contribution focused on developing the
-              frontend for an interactive chat feature
-              within the application.
+            <p class="description">
+              Developed and implemented the frontend for
+              an interactive chat feature within the
+              internal DGGG employee application.
             </p>
 
             <div class="tags">
@@ -1672,106 +1407,530 @@
               <span class="tag">Git</span>
             </div>
 
-          </div>
+          </article>
 
-        </article>
+          <!-- Recruitment -->
 
-        <!-- GreenCal -->
+          <article class="experience-card">
 
-        <article class="project-card">
+            <div class="experience-header">
 
-          <img
-            src="images/work-4.jpg"
-            alt="GreenCal plant care application"
-            class="project-image"
-            loading="lazy"
-          />
+              <div>
+                <h3>Technical Recruiter</h3>
+                <p class="company">
+                  CPG &amp; Wings International
+                </p>
+              </div>
 
-          <div class="project-content">
+              <span class="date">2.5 Years</span>
 
-            <p class="project-category">
-              Application Project
-            </p>
+            </div>
 
-            <h3>GreenCal App</h3>
-
-            <p>
-              A frontend application that helps users
-              manage plant care based on weather conditions.
-            </p>
-
-            <p>
-              Includes a calendar and to-do list for
-              organizing plant care activities and
-              tracking essential tasks.
+            <p class="description">
+              Managed end-to-end recruitment processes
+              for IT and non-IT positions, including
+              job posting, candidate sourcing, interviewing
+              and onboarding.
             </p>
 
             <div class="tags">
-              <span class="tag">Frontend</span>
-              <span class="tag">Calendar</span>
-              <span class="tag">Task Management</span>
+              <span class="tag">Technical Recruitment</span>
+              <span class="tag">Communication</span>
+              <span class="tag">Candidate Management</span>
             </div>
+
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+
+    <section id="skills">
+      <div class="container">
+
+        <p class="section-label">03 / Expertise</p>
+
+        <h2 class="section-title">Technical Skills</h2>
+
+        <p class="section-description">
+          Technologies and tools developed through
+          professional experience, education and
+          hands-on application projects.
+        </p>
+
+        <div class="skills-grid">
+
+          <!-- Frontend -->
+
+          <article class="skill-card">
+
+            <div class="icon-box">
+              <svg aria-hidden="true">
+                <use href="#icon-code"/>
+              </svg>
+            </div>
+
+            <h3>Frontend Development</h3>
+
+            <p>
+              Responsive, interactive and user-focused
+              web applications.
+            </p>
+
+            <div class="tags">
+              <span class="tag">React.js</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">Responsive Design</span>
+            </div>
+
+          </article>
+
+          <!-- Mobile -->
+
+          <article class="skill-card">
+
+            <div class="icon-box">
+              <svg aria-hidden="true">
+                <use href="#icon-mobile"/>
+              </svg>
+            </div>
+
+            <h3>Mobile App Development</h3>
+
+            <p>
+              Cross-platform mobile development and
+              native Android development knowledge.
+            </p>
+
+            <div class="tags">
+              <span class="tag">React Native</span>
+              <span class="tag">Expo</span>
+              <span class="tag">Android</span>
+              <span class="tag">Java (Academic)</span>
+              <span class="tag">Kotlin (Theory)</span>
+              <span class="tag">Swift</span>
+              <span class="tag">Android Studio</span>
+            </div>
+
+          </article>
+
+          <!-- Backend -->
+
+          <article class="skill-card">
+
+            <div class="icon-box">
+              <svg aria-hidden="true">
+                <use href="#icon-server"/>
+              </svg>
+            </div>
+
+            <h3>Backend &amp; APIs</h3>
+
+            <p>
+              Backend functionality, system integration
+              and application services.
+            </p>
+
+            <div class="tags">
+              <span class="tag">Node.js</span>
+              <span class="tag">Express.js</span>
+              <span class="tag">REST APIs</span>
+              <span class="tag">API Integration</span>
+              <span class="tag">Authentication</span>
+              <span class="tag">CRUD</span>
+              <span class="tag">JSON</span>
+            </div>
+
+          </article>
+
+          <!-- Database -->
+
+          <article class="skill-card">
+
+            <div class="icon-box">
+              <svg aria-hidden="true">
+                <use href="#icon-database"/>
+              </svg>
+            </div>
+
+            <h3>Databases &amp; Cloud</h3>
+
+            <p>
+              Local data persistence, database integration
+              and cloud technologies.
+            </p>
+
+            <div class="tags">
+              <span class="tag">SQL</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Firebase</span>
+              <span class="tag">Firestore</span>
+              <span class="tag">Azure Cloud</span>
+            </div>
+
+          </article>
+
+          <!-- Mobile Integration -->
+
+          <article class="skill-card">
+
+            <div class="icon-box">
+              <svg aria-hidden="true">
+                <use href="#icon-location"/>
+              </svg>
+            </div>
+
+            <h3>Mobile System Integration</h3>
+
+            <p>
+              Location-based services and offline
+              mobile application functionality.
+            </p>
+
+            <div class="tags">
+              <span class="tag">GPS Integration</span>
+              <span class="tag">Route Recording</span>
+              <span class="tag">Session Tracking</span>
+              <span class="tag">Geotagging</span>
+              <span class="tag">Offline Support</span>
+            </div>
+
+          </article>
+
+          <!-- Tools -->
+
+          <article class="skill-card">
+
+            <div class="icon-box">
+              <svg aria-hidden="true">
+                <use href="#icon-tools"/>
+              </svg>
+            </div>
+
+            <h3>Development Tools</h3>
+
+            <p>
+              Development environments, version control,
+              API testing and interface design.
+            </p>
+
+            <div class="tags">
+              <span class="tag">Git</span>
+              <span class="tag">GitHub</span>
+              <span class="tag">Postman</span>
+              <span class="tag">VS Code</span>
+              <span class="tag">Xcode</span>
+              <span class="tag">Figma</span>
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+
+    <section id="projects" class="alternate-section">
+      <div class="container">
+
+        <p class="section-label">04 / Portfolio</p>
+
+        <h2 class="section-title">Selected Projects</h2>
+
+        <p class="section-description">
+          A selection of professional and application
+          development projects, highlighting my technical
+          contributions and practical experience.
+        </p>
+
+        <!-- Professional Projects -->
+
+        <div class="professional-projects">
+
+          <h3 class="project-section-heading">
+            Professional Projects
+          </h3>
+
+          <div class="projects-grid">
+
+            <!-- Studio Board -->
+
+            <article class="project-card">
+
+              <div class="project-top">
+
+                <div class="icon-box">
+                  <svg aria-hidden="true">
+                    <use href="#icon-board"/>
+                  </svg>
+                </div>
+
+                <span class="project-badge current">
+                  Current Project
+                </span>
+
+              </div>
+
+              <p class="project-category">
+                Lynoit AB · Fullstack Development
+              </p>
+
+              <h3>Studio Board &amp; Community Board</h3>
+
+              <p class="project-description">
+                A modular board management solution
+                supporting company-specific configurations
+                and access to Studio Board or Community Board.
+              </p>
+
+              <h4>My contributions</h4>
+
+              <ul>
+                <li>Frontend and backend development.</li>
+                <li>Modular board management functionality.</li>
+                <li>Company-specific customization and access.</li>
+              </ul>
+
+              <div class="tags">
+                <span class="tag">Fullstack</span>
+                <span class="tag">Web Application</span>
+                <span class="tag">Modular Architecture</span>
+              </div>
+
+            </article>
+
+            <!-- Road Annotation -->
+
+            <article class="project-card">
+
+              <div class="project-top">
+
+                <div class="icon-box">
+                  <svg aria-hidden="true">
+                    <use href="#icon-route"/>
+                  </svg>
+                </div>
+
+                <span class="project-badge">
+                  Professional Internship
+                </span>
+
+              </div>
+
+              <p class="project-category">
+                Lynoit AB · Mobile Development
+              </p>
+
+              <h3>Road Annotation &amp; Field Testing App</h3>
+
+              <p class="project-description">
+                A cross-platform mobile application for
+                road annotation, field testing and
+                location-based data collection.
+              </p>
+
+              <h4>Key features implemented</h4>
+
+              <ul>
+                <li>GPS integration and route recording.</li>
+                <li>Session tracking and geotagged annotations.</li>
+                <li>Offline support and SQLite data storage.</li>
+              </ul>
+
+              <div class="tags">
+                <span class="tag">React Native</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">SQLite</span>
+                <span class="tag">GPS</span>
+                <span class="tag">Azure Cloud</span>
+              </div>
+
+            </article>
+
+            <!-- DGGG -->
+
+            <article class="project-card">
+
+              <div class="project-top">
+
+                <div class="icon-box">
+                  <svg aria-hidden="true">
+                    <use href="#icon-chat"/>
+                  </svg>
+                </div>
+
+                <span class="project-badge">
+                  Professional Internship
+                </span>
+
+              </div>
+
+              <p class="project-category">
+                Technogarden AB · Frontend Development
+              </p>
+
+              <h3>DGGG Employee Application</h3>
+
+              <p class="project-description">
+                An internal employee engagement application
+                supporting positive activities, communication
+                and collaboration.
+              </p>
+
+              <h4>My contributions</h4>
+
+              <ul>
+                <li>
+                  Developed the frontend for the interactive
+                  chat feature.
+                </li>
+
+                <li>
+                  Implemented the chat user interface
+                  within the existing application.
+                </li>
+              </ul>
+
+              <div class="tags">
+                <span class="tag">React</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Firebase</span>
+                <span class="tag">Git</span>
+              </div>
+
+            </article>
 
           </div>
 
-        </article>
+        </div>
 
-      </div>
+        <!-- Additional Projects -->
 
-      <!-- Other Projects -->
+        <div class="additional-projects">
 
-      <div class="other-projects">
+          <h3 class="project-section-heading">
+            Additional Projects
+          </h3>
 
-        <h2>Additional Projects</h2>
+          <p class="section-description">
+            Earlier application development and website
+            projects demonstrating my technical foundation
+            and practical development experience.
+          </p>
 
-        <div class="projects-grid">
+          <div class="projects-grid">
 
-          <article class="project-card">
+            <!-- GreenCal -->
 
-            <img
-              src="images/work-1.JPG"
-              alt="Tourist Javvist mobile application"
-              class="project-image"
-              loading="lazy"
-            />
+            <article class="project-card">
 
-            <div class="project-content">
+              <div class="project-top">
 
-              <p class="project-category">Mobile App</p>
+                <div class="icon-box">
+                  <svg aria-hidden="true">
+                    <use href="#icon-leaf"/>
+                  </svg>
+                </div>
+
+                <span class="project-badge">
+                  Application Project
+                </span>
+
+              </div>
+
+              <p class="project-category">
+                Frontend Development
+              </p>
+
+              <h3>GreenCal App</h3>
+
+              <p class="project-description">
+                A plant care application that helps users
+                organize gardening activities based on
+                weather conditions, with calendar and
+                task management functionality.
+              </p>
+
+              <div class="tags">
+                <span class="tag">Frontend</span>
+                <span class="tag">Calendar</span>
+                <span class="tag">Task Management</span>
+              </div>
+
+            </article>
+
+            <!-- Tourist Javvist -->
+
+            <article class="project-card">
+
+              <div class="project-top">
+
+                <div class="icon-box">
+                  <svg aria-hidden="true">
+                    <use href="#icon-globe"/>
+                  </svg>
+                </div>
+
+                <span class="project-badge">
+                  Application Project
+                </span>
+
+              </div>
+
+              <p class="project-category">
+                Mobile Development
+              </p>
 
               <h3>Tourist-Javvist App</h3>
 
-              <p>
+              <p class="project-description">
                 A mobile application designed to help
                 users discover local activities, events
                 and experiences spontaneously.
               </p>
 
               <div class="tags">
-                <span class="tag">Mobile Development</span>
+                <span class="tag">Mobile Application</span>
                 <span class="tag">Tourism</span>
+                <span class="tag">User Experience</span>
               </div>
 
-            </div>
+            </article>
 
-          </article>
+            <!-- Photography Portfolio -->
 
-          <article class="project-card">
+            <article class="project-card">
 
-            <img
-              src="images/work-2.JPG"
-              alt="Photography portfolio website"
-              class="project-image"
-              loading="lazy"
-            />
+              <div class="project-top">
 
-            <div class="project-content">
+                <div class="icon-box">
+                  <svg aria-hidden="true">
+                    <use href="#icon-camera"/>
+                  </svg>
+                </div>
 
-              <p class="project-category">Web Development</p>
+                <span class="project-badge">
+                  Website Project
+                </span>
+
+              </div>
+
+              <p class="project-category">
+                Web Development
+              </p>
 
               <h3>Photography Portfolio</h3>
 
-              <p>
+              <p class="project-description">
                 A portfolio website for a photographer
                 to showcase photography projects and
                 receive customer inquiries through
@@ -1781,206 +1940,250 @@
               <div class="tags">
                 <span class="tag">Web Development</span>
                 <span class="tag">Portfolio</span>
+                <span class="tag">Contact Form</span>
               </div>
 
-            </div>
+            </article>
 
-          </article>
+            <!-- Client Portfolio -->
 
-          <article class="project-card">
+            <article class="project-card">
 
-            <img
-              src="images/work-3.JPG"
-              alt="Client portfolio website"
-              class="project-image"
-              loading="lazy"
-            />
+              <div class="project-top">
 
-            <div class="project-content">
+                <div class="icon-box">
+                  <svg aria-hidden="true">
+                    <use href="#icon-window"/>
+                  </svg>
+                </div>
 
-              <p class="project-category">Client Project</p>
+                <span class="project-badge">
+                  Client Project
+                </span>
+
+              </div>
+
+              <p class="project-category">
+                Frontend Development
+              </p>
 
               <h3>Client Portfolio</h3>
 
-              <p>
+              <p class="project-description">
                 A portfolio website developed for a
                 client to present their professional
-                profile and work.
+                profile and work through a dedicated
+                online presence.
               </p>
 
               <div class="tags">
                 <span class="tag">Frontend</span>
                 <span class="tag">Web Design</span>
+                <span class="tag">Portfolio</span>
               </div>
 
+            </article>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+
+    <section id="education">
+      <div class="container">
+
+        <p class="section-label">05 / Background</p>
+
+        <h2 class="section-title">Education</h2>
+
+        <p class="section-description">
+          Educational background in application
+          development and engineering.
+        </p>
+
+        <div class="education-grid">
+
+          <article class="education-card">
+
+            <div class="icon-box">
+              <svg aria-hidden="true">
+                <use href="#icon-education"/>
+              </svg>
             </div>
+
+            <p class="year">2020 – 2022</p>
+
+            <h3>Application Development</h3>
+
+            <p>IT-Högskolan</p>
+            <p>Gothenburg, Sweden</p>
+
+            <div class="tags">
+              <span class="tag">Mobile Applications</span>
+              <span class="tag">Android Development</span>
+              <span class="tag">Programming</span>
+            </div>
+
+          </article>
+
+          <article class="education-card">
+
+            <div class="icon-box">
+              <svg aria-hidden="true">
+                <use href="#icon-education"/>
+              </svg>
+            </div>
+
+            <p class="year">2008 – 2012</p>
+
+            <h3>Bachelor of Technology (B.Tech)</h3>
+
+            <p>Electronics &amp; Communication Engineering</p>
+            <p>JNTUK, India</p>
 
           </article>
 
         </div>
 
-      </div>
+        <h3 class="language-heading">Languages</h3>
 
-    </div>
-  </section>
+        <div class="languages-grid">
 
-  <!-- ================= EDUCATION ================= -->
-
-  <section id="education">
-    <div class="container">
-
-      <p class="section-label">05 / Background</p>
-
-      <h2 class="section-title">Education</h2>
-
-      <p class="section-description">
-        My educational background in application
-        development and engineering.
-      </p>
-
-      <div class="education-grid">
-
-        <article class="education-card">
-
-          <p class="year">2020 – 2022</p>
-
-          <h3>Application Development</h3>
-
-          <p>IT-Högskolan</p>
-          <p>Gothenburg, Sweden</p>
-
-          <div class="tags">
-            <span class="tag">Android Development</span>
-            <span class="tag">Mobile Applications</span>
-            <span class="tag">Programming</span>
+          <div class="language-card">
+            <h3>English</h3>
+            <p>Native proficiency</p>
           </div>
 
-        </article>
+          <div class="language-card">
+            <h3>Swedish</h3>
+            <p>Professional proficiency</p>
+          </div>
 
-        <article class="education-card">
+          <div class="language-card">
+            <h3>Hindi</h3>
+            <p>Native proficiency</p>
+          </div>
 
-          <p class="year">2008 – 2012</p>
-
-          <h3>Bachelor of Technology (B.Tech)</h3>
-
-          <p>Electronics &amp; Communication Engineering</p>
-          <p>JNTUK, India</p>
-
-        </article>
-
-      </div>
-
-      <h2 style="margin-top: 50px; font-size: 26px;">
-        Languages
-      </h2>
-
-      <div class="languages-grid">
-
-        <div class="language-card">
-          <h3>English</h3>
-          <p>Native proficiency</p>
-        </div>
-
-        <div class="language-card">
-          <h3>Swedish</h3>
-          <p>Professional proficiency</p>
-        </div>
-
-        <div class="language-card">
-          <h3>Hindi</h3>
-          <p>Native proficiency</p>
         </div>
 
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- ================= CONTACT ================= -->
 
-  <!-- ================= CONTACT ================= -->
+    <section id="contact" class="contact-section">
+      <div class="container">
 
-  <section id="contact" class="contact-section">
-    <div class="container">
+        <p class="section-label">06 / Contact</p>
 
-      <p class="section-label">06 / Contact</p>
+        <h2 class="section-title">
+          Let's <span class="highlight">Connect.</span>
+        </h2>
 
-      <h2 class="section-title">
-        Let's <span class="highlight">Connect.</span>
-      </h2>
+        <p class="section-description">
+          Feel free to get in touch to discuss software
+          development, professional opportunities
+          or potential collaborations.
+        </p>
 
-      <p class="section-description">
-        Interested in discussing software development,
-        professional opportunities or potential
-        collaborations? Feel free to get in touch.
-      </p>
+        <div class="contact-grid">
 
-      <div class="contact-grid">
+          <!-- Email -->
 
-        <div class="contact-card">
+          <div class="contact-card">
 
-          <h3>Email</h3>
+            <div class="icon-box">
+              <svg aria-hidden="true">
+                <use href="#icon-mail"/>
+              </svg>
+            </div>
 
-          <a href="mailto:jaya.badarawada@gmail.com">
-            jaya.badarawada@gmail.com
+            <h3>Email</h3>
+
+            <a href="mailto:jaya.badarawada@gmail.com">
+              jaya.badarawada@gmail.com
+            </a>
+
+          </div>
+
+          <!-- Phone -->
+
+          <div class="contact-card">
+
+            <div class="icon-box">
+              <svg aria-hidden="true">
+                <use href="#icon-phone"/>
+              </svg>
+            </div>
+
+            <h3>Phone</h3>
+
+            <a href="tel:+46769585546">
+              +46 769 585 546
+            </a>
+
+          </div>
+
+          <!-- Location -->
+
+          <div class="contact-card">
+
+            <div class="icon-box">
+              <svg aria-hidden="true">
+                <use href="#icon-location"/>
+              </svg>
+            </div>
+
+            <h3>Location</h3>
+
+            <p>Gothenburg, Sweden</p>
+
+          </div>
+
+        </div>
+
+        <div class="social-links">
+
+          <a
+            href="https://www.linkedin.com/in/jayabadarawada/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+          >
+            LinkedIn &#8599;
+          </a>
+
+          <a
+            href="https://github.com/JayaBadarawada"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+          >
+            GitHub &#8599;
+          </a>
+
+          <a
+            href="images/JayaBadarawada_CV.pdf"
+            class="btn btn-primary"
+            download
+          >
+            Download CV &darr;
           </a>
 
         </div>
 
-        <div class="contact-card">
-
-          <h3>Phone</h3>
-
-          <a href="tel:+46769585546">
-            +46 769 585 546
-          </a>
-
-        </div>
-
-        <div class="contact-card">
-
-          <h3>Location</h3>
-
-          <p>Gothenburg, Sweden</p>
-
-        </div>
+        <p class="reference-text">
+          Professional references available upon request.
+        </p>
 
       </div>
+    </section>
 
-      <div class="social-links">
-
-        <a
-          href="https://www.linkedin.com/in/jayabadarawada/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-outline"
-        >
-          LinkedIn &#8599;
-        </a>
-
-        <a
-          href="https://github.com/JayaBadarawada"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-outline"
-        >
-          GitHub &#8599;
-        </a>
-
-        <a
-          href="images/JayaBadarawada_CV.pdf"
-          download
-          class="btn btn-primary"
-        >
-          Download CV &darr;
-        </a>
-
-      </div>
-
-      <p class="reference-text">
-        Professional references available upon request.
-      </p>
-
-    </div>
-  </section>
+  </main>
 
   <!-- ================= FOOTER ================= -->
 
@@ -1988,7 +2191,7 @@
     <div class="container footer-content">
 
       <p>
-        &copy; <span id="year"></span>
+        &copy; <span id="year">2026</span>
         Jaya Badarawada. All rights reserved.
       </p>
 
@@ -2003,15 +2206,20 @@
 
   <script>
 
-    // Mobile navigation
-
     const menuButton = document.getElementById("menuButton");
     const navLinks = document.getElementById("navLinks");
 
     function closeMenu() {
+
       navLinks.classList.remove("open");
-      menuButton.setAttribute("aria-expanded", "false");
+
+      menuButton.setAttribute(
+        "aria-expanded",
+        "false"
+      );
+
       menuButton.innerHTML = "&#9776;";
+
     }
 
     menuButton.addEventListener("click", function () {
@@ -2036,52 +2244,15 @@
     );
 
     document.addEventListener("keydown", function (event) {
+
       if (event.key === "Escape") {
         closeMenu();
       }
-    });
 
-    // Automatic copyright year
+    });
 
     document.getElementById("year").textContent =
       new Date().getFullYear();
-
-    // Scroll reveal animation
-
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if ("IntersectionObserver" in window && !reduceMotion) {
-
-      const observer = new IntersectionObserver(
-        function (entries) {
-
-          entries.forEach(function (entry) {
-
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              observer.unobserve(entry.target);
-            }
-
-          });
-
-        },
-        {
-          threshold: 0.08
-        }
-      );
-
-      document.querySelectorAll(
-        ".skill-card, .experience-card, .project-card, .education-card"
-      ).forEach(function (element) {
-
-        element.classList.add("reveal");
-        observer.observe(element);
-
-      });
-
-    }
 
   </script>
 
