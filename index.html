@@ -273,30 +273,48 @@
       font-size: 14px;
     }
 
-    /* ================= PROFILE PICTURE ================= */
+   /* ================= PROFILE PICTURE ================= */
 
-    .profile-wrapper {
-      width: 100%;
-      max-width: 295px;
-      margin: 0 auto;
-    }
+.profile-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 295px;
+  margin: 0 auto;
+  isolation: isolate;
+}
 
-    .profile-image {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      object-position: center;
-      border: 1px solid #354256;
-      border-radius: 16px;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
-    }
+.profile-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border: 2px solid rgba(45, 212, 191, 0.45);
+  border-radius: 20px;
+  z-index: -1;
+  box-sizing: border-box;
+}
 
-    .profile-caption {
-      text-align: center;
-      margin-top: 16px;
-      font-size: 13px;
-      color: var(--muted);
-    }
+.profile-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid #354256;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: none;
+  filter: none;
+}
+
+.profile-caption {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 13px;
+  color: var(--muted);
+}
 
     /* ================= CORE TECHNOLOGIES ================= */
 
